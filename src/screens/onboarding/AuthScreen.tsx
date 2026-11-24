@@ -123,7 +123,11 @@ export function AuthScreen({ navigation }: Props) {
   };
 
   return (
-    <Screen scroll={false} withTabBarSpace={false} contentContainerStyle={{ paddingTop: 96 }}>
+    // Scrolls (rather than a fixed layout) so the Apple/Google buttons and the
+    // legal text stay reachable in a short window — e.g. an iPad running this
+    // iPhone-only app in its phone-sized frame. flexGrow keeps the flex spacers
+    // pushing the buttons to the bottom on a tall phone, exactly as before.
+    <Screen withTabBarSpace={false} contentContainerStyle={{ flexGrow: 1 }}>
       <View style={styles.logo}>
         <Image source={require('../../../assets/logo-mark.png')} style={styles.logoImage} resizeMode="contain" />
       </View>
