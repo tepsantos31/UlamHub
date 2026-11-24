@@ -7,7 +7,7 @@ import * as Crypto from 'expo-crypto';
 import { Session } from '@supabase/supabase-js';
 import { supabase, supabaseConfigured } from './supabase';
 import { runInitialSync } from './initialSync';
-import { initPurchases, loginPurchases, logoutPurchases, setPurchaserInfo } from './purchases';
+import { initPurchases, loginPurchases, setPurchaserInfo } from './purchases';
 import { ensureOwnKitchen } from './kitchen';
 import { getProfile, setProfile, DEFAULT_PROFILE } from '../storage/settings';
 
@@ -46,7 +46,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // just re-reported" so the one-time sync/purchases/kitchen setup below
     // doesn't re-run on every refresh.
     const justSignedIn = !!next && !hadSession.current;
-    const justSignedOut = !next && hadSession.current;
     hadSession.current = !!next;
     if (justSignedIn) {
       setSyncing(true);
@@ -55,25 +54,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         .finally(() => setSyncing(false));
       // Sequenced, not fire-and-forget together: labelPurchaserForDashboard
       // has to run after logIn() actually switches RevenueCat's active
-      // identity, or the $email/$displayName attributes land on the old
-      // anonymous profile instead of the real one.
+      // identity, or the $email/$displayName attributes land on the previous
+      // user's profile instead of the real one.
       loginPurchases(next!.user.id)
         .then(() => labelPurchaserForDashboard(next!))
         .catch(() => {});
       ensureOwnKitchen().catch(() => {});
     }
-    if (justSignedOut) {
-      logoutPurchases().catch(() => {});
-    }
   };
 
   useEffect(() => {
-    initPurchases();
     if (!supabaseConfigured) {
       setLoading(false);
       return;
     }
     supabase.auth.getSession().then(({ data }) => {
+      // A returning user starts RevenueCat as themselves right away, so no
+      // throwaway anonymous App User ID is ever created. First-time sign-ins
+      // start it from loginPurchases() in handleSession instead.
+      if (data.session) initPurchases(data.session.user.id);
       handleSession(data.session);
       setLoading(false);
     });
@@ -178,26 +177,69 @@ const ANDROID_AUTH_BRIDGE_URL = 'https://www.ulamhub.com/auth/callback';
 // the user tapped — allowAccountCreation is what actually enforces
 // "Continue with Google" (signin) vs "Sign up with Google" (signup) as
 // distinct actions in both directions.
-export async function signInWithGoogle(allowAccountCreation: boolean): Promise<void> {
-  const redirectTo = Linking.createURL('auth/callback');
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: Platform.OS === 'android' ? ANDROID_AUTH_BRIDGE_URL : redirectTo, skipBrowserRedirect: true },
-  });
-  if (error) throw error;
+// The OAuth *web* client ID (the one Supabase's Google provider is set up
+// with). On Android its presence switches Google sign-in to the native
+// account picker, which needs no browser or redirect at all.
+const GOOGLE_WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
 
-  const url = await awaitAuthRedirect(data.url, redirectTo);
-  if (!url) return; // user cancelled — not an error
-
-  const { queryParams } = Linking.parse(url);
-  const code = queryParams?.code;
-  if (typeof code !== 'string') {
-    throw new Error((queryParams?.error_description as string) || 'Google sign-in did not complete.');
+// Android's native Google account picker. Returns the signed-in Supabase
+// session's user, or null if the person backed out of the picker. Required
+// lazily: the native module only exists in builds that include it, and
+// importing it at startup would crash any build that doesn't.
+async function signInWithGoogleNative(): Promise<{ user: { created_at?: string; last_sign_in_at?: string } } | null> {
+  const { GoogleSignin, isErrorWithCode, statusCodes } = require('@react-native-google-signin/google-signin');
+  GoogleSignin.configure({ webClientId: GOOGLE_WEB_CLIENT_ID });
+  try {
+    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    const response = await GoogleSignin.signIn();
+    if (response.type !== 'success') return null; // backed out of the picker
+    const idToken: string | null = response.data.idToken;
+    if (!idToken) throw new Error('Google did not return a sign-in token — please try again.');
+    const { data, error } = await supabase.auth.signInWithIdToken({ provider: 'google', token: idToken });
+    if (error) throw error;
+    return data.session ? { user: data.session.user } : null;
+  } catch (err) {
+    if (isErrorWithCode(err)) {
+      const code = (err as { code: string }).code;
+      if (code === statusCodes.SIGN_IN_CANCELLED) return null;
+      if (code === statusCodes.IN_PROGRESS) return null;
+      if (code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        throw new Error('Google Play services is missing or out of date on this phone — update it and try again.');
+      }
+    }
+    throw err;
   }
-  const { data: sessionData, error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
-  if (exchangeError) throw exchangeError;
+}
 
-  const isNewAccount = looksLikeNewAccount(sessionData.session?.user);
+export async function signInWithGoogle(allowAccountCreation: boolean): Promise<void> {
+  let user: { created_at?: string; last_sign_in_at?: string } | undefined;
+
+  if (Platform.OS === 'android' && GOOGLE_WEB_CLIENT_ID) {
+    const result = await signInWithGoogleNative();
+    if (!result) return; // user cancelled — not an error
+    user = result.user;
+  } else {
+    const redirectTo = Linking.createURL('auth/callback');
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: Platform.OS === 'android' ? ANDROID_AUTH_BRIDGE_URL : redirectTo, skipBrowserRedirect: true },
+    });
+    if (error) throw error;
+
+    const url = await awaitAuthRedirect(data.url, redirectTo);
+    if (!url) return; // user cancelled — not an error
+
+    const { queryParams } = Linking.parse(url);
+    const code = queryParams?.code;
+    if (typeof code !== 'string') {
+      throw new Error((queryParams?.error_description as string) || 'Google sign-in did not complete.');
+    }
+    const { data: sessionData, error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+    if (exchangeError) throw exchangeError;
+    user = sessionData.session?.user;
+  }
+
+  const isNewAccount = looksLikeNewAccount(user);
   if (!allowAccountCreation && isNewAccount) {
     await supabase.auth.signOut({ scope: 'local' });
     throw new Error("We couldn't find a UlamHub account for this Google account — tap \"Create account\" to sign up first.");

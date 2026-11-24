@@ -12,7 +12,8 @@
         "EXPO_PUBLIC_SUPABASE_URL": "https://ymenirqpziaaqcyoxkrl.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltZW5pcnFwemlhYXFjeW94a3JsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwNDgyMTQsImV4cCI6MjEwMTYyNDIxNH0.32HrMtB6kHgh0kaUNk5ZnYy-gAh7VROL4yh3Gi_rtm8",
         "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_dvDhoYRrSbMeFngCVBBZfHSvGrl",
-        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_XxMxALnpoIpQyaXPfPYgOdCOqOb"
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_XxMxALnpoIpQyaXPfPYgOdCOqOb",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "1088182352796-ni183n0qb1bdci61m1240rrq7m0mk7c1.apps.googleusercontent.com"
       }
     },
     "preview": {
@@ -25,7 +26,8 @@
         "EXPO_PUBLIC_SUPABASE_URL": "https://ymenirqpziaaqcyoxkrl.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltZW5pcnFwemlhYXFjeW94a3JsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwNDgyMTQsImV4cCI6MjEwMTYyNDIxNH0.32HrMtB6kHgh0kaUNk5ZnYy-gAh7VROL4yh3Gi_rtm8",
         "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_dvDhoYRrSbMeFngCVBBZfHSvGrl",
-        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_XxMxALnpoIpQyaXPfPYgOdCOqOb"
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_XxMxALnpoIpQyaXPfPYgOdCOqOb",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "1088182352796-ni183n0qb1bdci61m1240rrq7m0mk7c1.apps.googleusercontent.com"
       }
     },
     "production": {
@@ -35,7 +37,8 @@
         "EXPO_PUBLIC_SUPABASE_URL": "https://ymenirqpziaaqcyoxkrl.supabase.co",
         "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltZW5pcnFwemlhYXFjeW94a3JsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYwNDgyMTQsImV4cCI6MjEwMTYyNDIxNH0.32HrMtB6kHgh0kaUNk5ZnYy-gAh7VROL4yh3Gi_rtm8",
         "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_dvDhoYRrSbMeFngCVBBZfHSvGrl",
-        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_XxMxALnpoIpQyaXPfPYgOdCOqOb"
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_XxMxALnpoIpQyaXPfPYgOdCOqOb",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "1088182352796-ni183n0qb1bdci61m1240rrq7m0mk7c1.apps.googleusercontent.com"
       }
     }
   },

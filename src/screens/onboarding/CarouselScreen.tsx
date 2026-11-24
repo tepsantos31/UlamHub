@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,6 +21,11 @@ export function CarouselScreen({ navigation }: Props) {
   const { t } = useTranslation();
   const [slide, setSlide] = useState(0);
   const insets = useSafeAreaInsets();
+  // The photo keeps its full 470px on any normal phone, but shrinks on a short
+  // window (e.g. an iPad running this iPhone-only app in its small phone-sized
+  // frame) so the title, text and button below it never get pushed off-screen.
+  const { height: windowHeight } = useWindowDimensions();
+  const imageHeight = Math.min(470, Math.max(240, windowHeight - 380));
   const slides = t('onboardingCarousel.slides', { returnObjects: true }) as { title: string; body: string }[];
   const isLast = slide === slides.length - 1;
 
@@ -31,7 +36,7 @@ export function CarouselScreen({ navigation }: Props) {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.screenBg }}>
-      <View style={styles.imageArea}>
+      <View style={[styles.imageArea, { height: imageHeight }]}>
         <PlaceholderImage source={SLIDE_PHOTOS[slide]} style={{ flex: 1 }} />
         <Pressable style={[styles.skip, { top: insets.top + 16 }]} onPress={() => navigation.navigate('OnboardingAuth')}>
           <Text style={styles.skipText}>{t('onboardingCarousel.skip')}</Text>
@@ -53,7 +58,7 @@ export function CarouselScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
-  imageArea: { height: 470 },
+  imageArea: { height: 470 }, // overridden at runtime from the window height
   skip: { position: 'absolute', right: 22 },
   skipText: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.sage },
   bottom: { flex: 1, paddingHorizontal: 30, paddingBottom: 34, paddingTop: 8, alignItems: 'center' },

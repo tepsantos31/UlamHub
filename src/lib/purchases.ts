@@ -21,19 +21,25 @@ if (!purchasesConfigured) {
 
 let configured = false;
 
-/** Starts the RevenueCat SDK — safe to call multiple times, a no-op after
- * the first. Call once at app startup, before anything else here. */
-export function initPurchases() {
+/** Starts the RevenueCat SDK as this signed-in user — safe to call multiple
+ * times, a no-op after the first. It's deliberately never started without a
+ * user ID: configuring with none makes RevenueCat invent an anonymous App User
+ * ID on every fresh install, which just fills the dashboard with empty
+ * customers. The app signs everyone in before anything purchasable, so it
+ * waits until it knows who they are. */
+export function initPurchases(userId: string) {
   if (!purchasesConfigured || configured || !apiKey) return;
-  Purchases.configure({ apiKey });
+  Purchases.configure({ apiKey, appUserID: userId });
   configured = true;
 }
 
 /** Links purchases to this account so they carry across reinstalls/devices —
- * call right after a Supabase sign-in. */
+ * call right after a Supabase sign-in. On the first sign-in of a launch this
+ * is also what starts the SDK; after that it switches the active identity. */
 export async function loginPurchases(userId: string) {
   if (!purchasesConfigured) return;
-  await Purchases.logIn(userId);
+  if (!configured) initPurchases(userId);
+  else await Purchases.logIn(userId);
   await syncEntitlementToSettings();
 }
 
@@ -42,7 +48,7 @@ export async function loginPurchases(userId: string) {
  * User ID instead of just the bare UUID. Best-effort — these are purely for
  * your own dashboard readability, never read by the app itself. */
 export async function setPurchaserInfo(email?: string | null, displayName?: string | null) {
-  if (!purchasesConfigured) return;
+  if (!purchasesConfigured || !configured) return;
   try {
     if (email) await Purchases.setEmail(email);
     if (displayName) await Purchases.setDisplayName(displayName);
@@ -51,15 +57,12 @@ export async function setPurchaserInfo(email?: string | null, displayName?: stri
   }
 }
 
-/** Call on sign-out so a later sign-in with a different account doesn't
- * inherit this device's cached RevenueCat identity. */
-export async function logoutPurchases() {
-  if (!purchasesConfigured) return;
-  await Purchases.logOut().catch(() => {});
-}
+// There is intentionally no sign-out counterpart: RevenueCat's logOut() mints a
+// fresh anonymous App User ID every time. The next sign-in's logIn() switches
+// the identity anyway, and nothing purchasable is reachable while signed out.
 
 export async function getCurrentOffering(): Promise<PurchasesOffering | null> {
-  if (!purchasesConfigured) return null;
+  if (!purchasesConfigured || !configured) return null;
   const offerings = await Purchases.getOfferings();
   return offerings.current;
 }
@@ -94,12 +97,14 @@ export function describeFreeTrial(pkg: PurchasesPackage): string | null {
 }
 
 export async function purchase(pkg: PurchasesPackage): Promise<CustomerInfo> {
+  if (!configured) throw new Error('Please sign in before subscribing.');
   const { customerInfo } = await Purchases.purchasePackage(pkg);
   await applyEntitlement(customerInfo);
   return customerInfo;
 }
 
 export async function restore(): Promise<CustomerInfo> {
+  if (!configured) throw new Error('Please sign in before restoring purchases.');
   const customerInfo = await Purchases.restorePurchases();
   await applyEntitlement(customerInfo);
   return customerInfo;
@@ -111,7 +116,7 @@ export async function restore(): Promise<CustomerInfo> {
  * flag honest instead of it being fully self-reported. Call on app launch
  * and whenever the Paywall/Profile screen comes into focus. */
 export async function syncEntitlementToSettings(): Promise<void> {
-  if (!purchasesConfigured) return;
+  if (!purchasesConfigured || !configured) return;
   try {
     const customerInfo = await Purchases.getCustomerInfo();
     await applyEntitlement(customerInfo);

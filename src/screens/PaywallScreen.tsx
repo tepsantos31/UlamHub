@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { View, Text, Pressable, Alert, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, Pressable, Alert, ActivityIndicator, ScrollView, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -114,7 +114,14 @@ export function PaywallScreen({ navigation }: Props) {
   };
 
   return (
-    <View style={[styles.wrap, { paddingTop: insets.top + 16 }]}>
+    // Scrolls rather than assuming a tall screen: on an iPad (which runs this
+    // iPhone-only app in a small phone-sized window) the table + plans + button
+    // don't all fit, and a fixed layout cut off Subscribe and the legal links.
+    <ScrollView
+      style={styles.scroll}
+      contentContainerStyle={[styles.wrap, { paddingTop: insets.top + 16, paddingBottom: 40 + insets.bottom }]}
+      showsVerticalScrollIndicator={false}
+    >
       <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
         <Pressable onPress={() => navigation.goBack()} style={styles.closeBtn}>
           <CloseIcon />
@@ -182,12 +189,13 @@ export function PaywallScreen({ navigation }: Props) {
         {'  ·  '}
         <Text onPress={() => navigation.navigate('Legal', { doc: 'privacy' })}>{t('paywall.privacy')}</Text>
       </Text>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, backgroundColor: colors.deepGreen, paddingHorizontal: 20, paddingBottom: 40 },
+  scroll: { flex: 1, backgroundColor: colors.deepGreen },
+  wrap: { flexGrow: 1, paddingHorizontal: 20 },
   closeBtn: { width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(255,255,255,0.12)', alignItems: 'center', justifyContent: 'center' },
   logo: { width: 56, height: 56, borderRadius: 17, backgroundColor: colors.teal, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   title: { fontFamily: fonts.heading, fontSize: 27, color: colors.mint, letterSpacing: -0.4 },
