@@ -79,7 +79,7 @@ export function LeftoverAlchemistScreen({ navigation }: Props) {
         text: text.trim() || undefined,
         cuisine: cuisine ?? undefined,
       });
-      navigation.replace('AddRecipeReview', { method: 'leftover', extracted });
+      navigation.navigate('AIRecipeResult', { method: 'leftover', extracted });
     } catch (e: any) {
       Alert.alert(t('leftoverAlchemist.alerts.alchemyFailedTitle'), e?.message ?? t('addRecipe.alerts.extractionFailedBody'));
     } finally {

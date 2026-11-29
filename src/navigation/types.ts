@@ -7,7 +7,10 @@ export type RootStackParamList = {
   OnboardingQuiz: undefined;
   Main: { screen?: keyof MainTabParamList } | undefined;
   RecipeDetail: { recipeId: string };
-  CookMode: { recipeId: string };
+  // Either a saved recipe (by id), or an unsaved AI suggestion (`draft`) that
+  // exists only in memory — after cooking it the user saves or discards it.
+  CookMode: { recipeId?: string; draft?: ExtractedRecipe; draftMethod?: 'leftover' | 'whatcanimake' };
+  AIRecipeResult: { extracted: ExtractedRecipe; method: 'leftover' | 'whatcanimake' };
   KitchenAI: { prefill?: string } | undefined;
   AddRecipe: { sharedUrl?: string } | undefined;
   AddRecipeReview: { method: 'manual' | 'url' | 'photo' | 'leftover' | 'whatcanimake'; extracted?: ExtractedRecipe; sourceUrl?: string };

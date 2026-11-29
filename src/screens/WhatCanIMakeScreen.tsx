@@ -104,8 +104,17 @@ export function WhatCanIMakeScreen({ navigation }: Props) {
     setCuisine(null);
   };
 
-  const useThisRecipe = () => {
-    navigation.replace('AddRecipeReview', { method: 'whatcanimake', extracted: history[historyIndex] });
+  // The suggestion is only in memory until the user chooses: cook it first
+  // (Cook Mode asks save-or-discard afterwards), or save it right away.
+  const startCooking = () => {
+    navigation.navigate('CookMode', { draft: history[historyIndex], draftMethod: 'whatcanimake' });
+  };
+
+  const saveToCookbook = () => {
+    navigation.reset({
+      index: 1,
+      routes: [{ name: 'Main' }, { name: 'AddRecipeReview', params: { method: 'whatcanimake', extracted: history[historyIndex] } }],
+    });
   };
 
   const canSubmit = photos.length > 0 || !!text.trim();
@@ -203,14 +212,21 @@ export function WhatCanIMakeScreen({ navigation }: Props) {
             </View>
           ) : (
             <>
+              <Text style={styles.notSavedNote}>{t('aiResult.notSavedNote')}</Text>
+              <PillButton
+                label={t('aiResult.startCooking')}
+                onPress={startCooking}
+                disabled={current.steps.length === 0}
+                style={{ marginTop: 16 }}
+              />
+              <PillButton label={t('aiResult.saveToCookbook')} onPress={saveToCookbook} variant="secondary" style={{ marginTop: 10 }} />
               <PillButton
                 label={canRegenerate ? t('whatCanIMake.regenerate') : t('whatCanIMake.regenerateLimitReached')}
                 onPress={() => generate(true)}
                 disabled={!canRegenerate}
-                variant="secondary"
-                style={{ marginTop: 16 }}
+                variant="ghost"
+                style={{ marginTop: 10 }}
               />
-              <PillButton label={t('whatCanIMake.useThisRecipe')} onPress={useThisRecipe} style={{ marginTop: 10 }} />
               <Pressable onPress={startOver} style={{ marginTop: 14 }}>
                 <Text style={styles.startOverLink}>{t('whatCanIMake.startOver')}</Text>
               </Pressable>
@@ -322,5 +338,6 @@ const styles = StyleSheet.create({
   resultMeta: { fontSize: 13, color: colors.secondaryText, marginTop: 6, fontFamily: fonts.bodySemiBold },
   ingHeader: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: colors.ink, marginTop: 18, marginBottom: 8 },
   ingLine: { fontSize: 13.5, color: colors.sageText, lineHeight: 20 },
+  notSavedNote: { fontSize: 13, color: colors.sageMuted, marginTop: 14, lineHeight: 19, textAlign: 'center' },
   startOverLink: { textAlign: 'center', color: colors.tealLink, fontFamily: fonts.bodyBold, fontSize: 13.5 },
 });

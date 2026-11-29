@@ -326,10 +326,27 @@
     "startTimer": "Start {{label}} timer",
     "finish": "Finish",
     "nextStep": "Next step ›",
+    "draftFinishedTitle": "Nice work!",
+    "draftFinishedBody": "Want to keep {{name}} in your cookbook? If not, it will be discarded.",
+    "draftLeaveTitle": "Leave cooking?",
+    "draftLeaveBody": "{{name}} hasn't been saved yet. Save it to your cookbook, or discard it.",
+    "keepCooking": "Keep cooking",
+    "saveToCookbook": "Save to cookbook",
+    "discard": "Discard",
     "alerts": {
       "lockedTitle": "Recipe locked",
       "lockedBody": "This recipe needs an active subscription to cook."
     }
+  },
+  "aiResult": {
+    "title": "Here's your idea",
+    "notSavedNote": "Not saved yet. Cook it now and decide afterwards, or save it to your cookbook.",
+    "ingredients": "Ingredients",
+    "stepCount_one": "{{count}} step",
+    "stepCount_other": "{{count}} steps",
+    "startCooking": "Start cooking",
+    "saveToCookbook": "Save to cookbook",
+    "tryAgain": "Try again"
   },
   "addRecipe": {
     "title": "Add a recipe",

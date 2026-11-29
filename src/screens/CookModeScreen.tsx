@@ -8,6 +8,7 @@ import { RootStackParamList } from '../navigation/types';
 import { colors, fonts, radii } from '../theme/theme';
 import { CloseIcon } from '../components/Icon';
 import { Recipe } from '../types/models';
+import { ExtractedRecipe } from '../api/client';
 import { getRecipe, listRecipes } from '../storage/recipes';
 import { getSettings } from '../storage/settings';
 import { canAccessRecipe } from '../utils/subscription';
@@ -24,7 +25,14 @@ export function CookModeScreen({ route, navigation }: Props) {
   const { t } = useTranslation();
   useKeepAwake();
   const insets = useSafeAreaInsets();
-  const [recipe, setRecipe] = useState<Recipe | null>(null);
+  // Only the name and steps are needed to cook — which is also all an unsaved
+  // AI draft has to offer, so both a saved recipe and a draft fit this shape.
+  const [recipe, setRecipe] = useState<Pick<Recipe, 'name' | 'steps'> | null>(null);
+  const draft = route.params.draft;
+  const draftMethod = route.params.draftMethod ?? 'whatcanimake';
+  // Set once the user has chosen Save or Discard, so the exit interception
+  // below doesn't ask a second time while the screen is being closed.
+  const decidedRef = useRef(false);
   const [stepIndex, setStepIndex] = useState(0);
   const [timer, setTimer] = useState<{ total: number; remaining: number; running: boolean } | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -33,8 +41,14 @@ export function CookModeScreen({ route, navigation }: Props) {
     // Defense-in-depth: RecipeDetailScreen already hides the entry point for
     // a locked recipe, but this guards CookMode itself against any other
     // path in (e.g. a future deep link) reaching it directly.
+    if (draft) {
+      // An unsaved suggestion lives only in memory — nothing to load or gate.
+      setRecipe({ name: draft.name, steps: draft.steps });
+      return;
+    }
+    if (!route.params.recipeId) return;
     (async () => {
-      const [r, settings, all] = await Promise.all([getRecipe(route.params.recipeId), getSettings(), listRecipes()]);
+      const [r, settings, all] = await Promise.all([getRecipe(route.params.recipeId!), getSettings(), listRecipes()]);
       if (!r) return;
       if (!canAccessRecipe(r, settings, all)) {
         Alert.alert(t('cookMode.alerts.lockedTitle'), t('cookMode.alerts.lockedBody'), [
@@ -44,7 +58,46 @@ export function CookModeScreen({ route, navigation }: Props) {
       }
       setRecipe(r);
     })();
-  }, [route.params.recipeId]);
+  }, [route.params.recipeId, draft]);
+
+  // Save → the normal review/edit screen (which also enforces the free-plan
+  // recipe cap), with Home underneath so back lands somewhere sensible.
+  // Discard → straight back to Home; nothing was ever stored.
+  const saveDraft = () => {
+    decidedRef.current = true;
+    navigation.reset({
+      index: 1,
+      routes: [{ name: 'Main' }, { name: 'AddRecipeReview', params: { method: draftMethod, extracted: draft } }],
+    });
+  };
+  const discardDraft = () => {
+    decidedRef.current = true;
+    navigation.popToTop();
+  };
+  const askSaveOrDiscard = (finished: boolean) => {
+    const name = draft?.name ?? '';
+    Alert.alert(
+      finished ? t('cookMode.draftFinishedTitle') : t('cookMode.draftLeaveTitle'),
+      finished ? t('cookMode.draftFinishedBody', { name }) : t('cookMode.draftLeaveBody', { name }),
+      [
+        ...(finished ? [] : [{ text: t('cookMode.keepCooking'), style: 'cancel' as const }]),
+        { text: t('cookMode.discard'), style: 'destructive' as const, onPress: discardDraft },
+        { text: t('cookMode.saveToCookbook'), onPress: saveDraft },
+      ],
+    );
+  };
+
+  // The X button, the iOS swipe-back and the Android back button all close
+  // this screen — an unsaved draft would vanish silently on any of them, so
+  // every exit is intercepted until the user has decided what to do with it.
+  useEffect(() => {
+    if (!draft) return;
+    return navigation.addListener('beforeRemove', (e) => {
+      if (decidedRef.current) return;
+      e.preventDefault();
+      askSaveOrDiscard(false);
+    });
+  }, [navigation, draft]);
 
   useEffect(() => {
     if (intervalRef.current) clearInterval(intervalRef.current);
@@ -130,7 +183,11 @@ export function CookModeScreen({ route, navigation }: Props) {
           <Text style={styles.prevBtnText}>‹</Text>
         </Pressable>
         <Pressable
-          onPress={() => (stepIndex === recipe.steps.length - 1 ? navigation.goBack() : goStep(stepIndex + 1))}
+          onPress={() => {
+            if (stepIndex !== recipe.steps.length - 1) goStep(stepIndex + 1);
+            else if (draft) askSaveOrDiscard(true);
+            else navigation.goBack();
+          }}
           style={styles.nextBtn}
         >
           <Text style={styles.nextBtnText}>{stepIndex === recipe.steps.length - 1 ? t('cookMode.finish') : t('cookMode.nextStep')}</Text>

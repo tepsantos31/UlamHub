@@ -326,10 +326,27 @@
     "startTimer": "Iniciar temporizador de {{label}}",
     "finish": "Terminar",
     "nextStep": "Siguiente paso ›",
+    "draftFinishedTitle": "¡Buen trabajo!",
+    "draftFinishedBody": "¿Quieres guardar {{name}} en tu recetario? Si no, se descartará.",
+    "draftLeaveTitle": "¿Salir de cocinar?",
+    "draftLeaveBody": "{{name}} aún no se ha guardado. Guárdala en tu recetario o descártala.",
+    "keepCooking": "Seguir cocinando",
+    "saveToCookbook": "Guardar en el recetario",
+    "discard": "Descartar",
     "alerts": {
       "lockedTitle": "Receta bloqueada",
       "lockedBody": "Esta receta necesita una suscripción activa para cocinarla."
     }
+  },
+  "aiResult": {
+    "title": "Aquí tienes tu idea",
+    "notSavedNote": "Aún no se ha guardado. Cocínala ahora y decide después, o guárdala en tu recetario.",
+    "ingredients": "Ingredientes",
+    "stepCount_one": "{{count}} paso",
+    "stepCount_other": "{{count}} pasos",
+    "startCooking": "Empezar a cocinar",
+    "saveToCookbook": "Guardar en el recetario",
+    "tryAgain": "Intentar de nuevo"
   },
   "addRecipe": {
     "title": "Agregar una receta",
