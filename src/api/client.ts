@@ -33,8 +33,18 @@ async function post<T>(path: string, body: unknown): Promise<T> {
   });
   if (!res.ok) {
     const text = await res.text().catch(() => '');
+    // The backend answers errors as {"error": "<message written for the user>"}.
+    // Show just that message — not the raw status line and JSON around it.
+    let serverMessage: string | null = null;
+    try {
+      const parsed = JSON.parse(text);
+      if (typeof parsed?.error === 'string' && parsed.error.trim()) serverMessage = parsed.error.trim();
+    } catch {
+      // Not JSON (e.g. an HTML gateway error page) — handled below.
+    }
     if (res.status === 401) throw new Error('Sign in to use AI features.');
-    if (res.status === 429) throw new Error(text ? JSON.parse(text).error : "You've hit the rate limit — try again shortly.");
+    if (res.status === 429) throw new Error(serverMessage ?? "You've hit the rate limit — try again shortly.");
+    if (serverMessage) throw new Error(serverMessage);
     throw new Error(`Request to ${path} failed (${res.status}): ${text || res.statusText}`);
   }
   return res.json() as Promise<T>;
