@@ -73,13 +73,34 @@ export function AddRecipeScreen({ route, navigation }: Props) {
     return true;
   };
 
-  const runPhotoImport = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) {
-      Alert.alert(t('addRecipe.alerts.permissionNeededTitle'), t('addRecipe.alerts.permissionNeededPhotoBody'));
-      return;
+  // "Scan a photo" first asks where the photo comes from: the camera, for a
+  // recipe in front of you, or the library, for a screenshot or a picture
+  // already on the phone. Each path only asks for the permission it needs.
+  const runPhotoImport = () => {
+    Alert.alert(t('addRecipe.scanPhotoPromptTitle'), t('addRecipe.scanPhotoPromptBody'), [
+      { text: t('addRecipe.takeAPhoto'), onPress: () => importFromPhoto('camera') },
+      { text: t('addRecipe.chooseFromLibrary'), onPress: () => importFromPhoto('library') },
+      { text: t('common.cancel'), style: 'cancel' },
+    ]);
+  };
+
+  const importFromPhoto = async (source: 'camera' | 'library') => {
+    let result: ImagePicker.ImagePickerResult;
+    if (source === 'camera') {
+      const perm = await ImagePicker.requestCameraPermissionsAsync();
+      if (!perm.granted) {
+        Alert.alert(t('addRecipe.alerts.permissionNeededTitle'), t('addRecipe.alerts.cameraPermissionBody'));
+        return;
+      }
+      result = await ImagePicker.launchCameraAsync({ base64: true, quality: 0.7 });
+    } else {
+      const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!perm.granted) {
+        Alert.alert(t('addRecipe.alerts.permissionNeededTitle'), t('addRecipe.alerts.permissionNeededPhotoBody'));
+        return;
+      }
+      result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], base64: true, quality: 0.7 });
     }
-    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], base64: true, quality: 0.7 });
     if (result.canceled || !result.assets[0]?.base64) return;
     if (!(await consumeImportQuota())) return;
     setLoading(true);

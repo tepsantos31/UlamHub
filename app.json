@@ -35,7 +35,7 @@
         "expo-image-picker",
         {
           "photosPermission": "UlamHub uses your photos to let you add a cover photo to a recipe or scan a handwritten/printed recipe with AI.",
-          "cameraPermission": "UlamHub uses your camera to scan an ingredient or take a photo for a recipe.",
+          "cameraPermission": "UlamHub uses your camera to scan an ingredient, snap your leftovers, or take a photo of a recipe to scan with AI.",
           "microphonePermission": false
         }
       ],
