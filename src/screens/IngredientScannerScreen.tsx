@@ -61,7 +61,7 @@ export function IngredientScannerScreen({ navigation }: Props) {
       Alert.alert(t('recipeDetail.alerts.permissionNeededTitle'), t('ingredientScanner.alerts.libraryPermissionBody'));
       return;
     }
-    const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], base64: true, quality: 0.7 });
+    const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], base64: true, quality: 0.7, preferredAssetRepresentationMode: ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible });
     if (res.canceled || !res.assets[0]?.base64) return;
     await runScan(res.assets[0].base64);
   };

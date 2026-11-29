@@ -99,7 +99,7 @@ export function AddRecipeScreen({ route, navigation }: Props) {
         Alert.alert(t('addRecipe.alerts.permissionNeededTitle'), t('addRecipe.alerts.permissionNeededPhotoBody'));
         return;
       }
-      result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], base64: true, quality: 0.7 });
+      result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], base64: true, quality: 0.7, preferredAssetRepresentationMode: ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible });
     }
     if (result.canceled || !result.assets[0]?.base64) return;
     if (!(await consumeImportQuota())) return;
