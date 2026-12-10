@@ -10,6 +10,7 @@ import { Screen } from '../components/Screen';
 import { SectionHeader } from '../components/SectionHeader';
 import { RecipeCard, TrendingCard } from '../components/RecipeCard';
 import { SearchIcon, BellIcon } from '../components/Icon';
+import { GetStartedCard } from '../components/GetStartedCard';
 import { Recipe, SettingsState } from '../types/models';
 import { listRecipes } from '../storage/recipes';
 import { getProfile, getSettings } from '../storage/settings';
@@ -150,6 +151,8 @@ export function HomeScreen() {
           </Pressable>
         ))}
       </View>
+
+      <GetStartedCard hasRecipe={myRecipes.length > 0} />
 
       <SectionHeader title={t('home.myRecipes')} right={t('home.seeAll')} onPressRight={() => navigation.navigate('MyRecipes')} />
       {myRecipes.length > 0 ? (

@@ -27,6 +27,7 @@ import { MemberKitchenScreen } from '../screens/MemberKitchenScreen';
 import { SharedRecipeScreen } from '../screens/SharedRecipeScreen';
 import { SupportChatScreen } from '../screens/SupportChatScreen';
 import { LegalScreen } from '../screens/LegalScreen';
+import { TutorialsScreen } from '../screens/TutorialsScreen';
 import { ShareIntentScreen } from '../screens/ShareIntentScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -60,6 +61,7 @@ export function RootNavigator() {
       <Stack.Screen name="SharedRecipe" component={SharedRecipeScreen} />
       <Stack.Screen name="SupportChat" component={SupportChatScreen} options={{ animation: 'slide_from_bottom' }} />
       <Stack.Screen name="Legal" component={LegalScreen} />
+      <Stack.Screen name="Tutorials" component={TutorialsScreen} />
       <Stack.Screen name="ShareIntent" component={ShareIntentScreen} />
     </Stack.Navigator>
   );

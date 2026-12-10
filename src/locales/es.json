@@ -53,6 +53,9 @@
     "deleteAccount": "Eliminar cuenta",
     "support": "Soporte",
     "needHelp": "¿Necesitas ayuda?",
+    "helpAndTutorials": "Ayuda y tutoriales",
+    "showChecklist": "Mostrar la lista de primeros pasos",
+    "showChecklistBody": "Ya está de vuelta en tu pantalla de inicio.",
     "privacyPolicy": "Política de privacidad",
     "termsOfService": "Términos de servicio",
     "logOut": "Cerrar sesión",
@@ -87,6 +90,7 @@
     "skip": "Omitir",
     "next": "Siguiente",
     "getStarted": "Comenzar",
+    "seeHowItWorks": "Mira cómo funciona",
     "slides": [
       {
         "title": "Lleva cada receta a casa",
@@ -147,10 +151,52 @@
     "cookingAbroadSub": "Activa sustituciones de ingredientes y localizador de tiendas",
     "seeRecommendations": "Ver mis recomendaciones"
   },
+  "getStarted": {
+    "title": "Empieza con UlamHub",
+    "progress": "{{done}} de {{total}} listos",
+    "hide": "Ocultar",
+    "addRecipe": "Agrega tu primera receta",
+    "addRecipeDesc": "Pega un enlace de TikTok, YouTube o Instagram, o escanea una foto.",
+    "planMeal": "Planifica una comida",
+    "planMealDesc": "Elige un platillo para un día, o deja que Auto-llenar planifique tu semana.",
+    "groceryList": "Arma tu lista de compras",
+    "groceryListDesc": "Agrega lo que necesita una receta o un día planificado, con un toque.",
+    "kitchen": "Echa un vistazo a Mi cocina",
+    "kitchenDesc": "Cocinen juntos: únete a la cocina de un amigo o invita a tu familia.",
+    "watchHowItWorks": "Mira cómo funciona UlamHub"
+  },
+  "findRecipes": {
+    "title": "Encuentra una receta para agregar",
+    "body": "Busca donde ya viven las recetas y tráela de vuelta a UlamHub.",
+    "placeholder": "¿Qué quieres cocinar?",
+    "searchOn": "Buscar recetas en {{source}}",
+    "hint": "¿Encontraste una? Toca Compartir y elige UlamHub, o copia el enlace y pégalo en Importar desde enlace.",
+    "couldNotOpenTitle": "No se pudo abrir el enlace",
+    "couldNotOpenBody": "Inténtalo de nuevo, o abre la app o el sitio web tú mismo."
+  },
+  "tutorials": {
+    "title": "Ayuda y tutoriales",
+    "subline": "Guías cortas con videos y capturas. Se abren en una ventana del navegador.",
+    "watchAll": "Mira el recorrido completo",
+    "groupStart": "Primeros pasos",
+    "addRecipe": "Agrega tu primera receta",
+    "findYourWay": "Conoce la app",
+    "groupCook": "Cocina y planifica",
+    "cook": "Cocina paso a paso",
+    "planner": "Planifica tu semana",
+    "grocery": "Una sola lista de compras",
+    "groupAI": "Cocina con lo que tienes",
+    "whatCanIMake": "¿Qué puedo cocinar?",
+    "leftoverAlchemist": "Alquimista de sobras",
+    "groupTogether": "Cocinen juntos",
+    "myKitchen": "Mi cocina",
+    "groupFind": "Encuentra recetas",
+    "groupStuck": "¿Sigues atascado?"
+  },
   "home": {
     "greeting": "Hola, {{name}}",
     "hero": "¿Qué cocinamos hoy?",
-    "searchPlaceholder": "Buscar recetas, ingredientes…",
+    "searchPlaceholder": "Busca en tu recetario…",
     "addRecipe": "Agregar receta",
     "planWeek": "Planificar semana",
     "grocery": "Lista de compras",
@@ -176,7 +222,7 @@
   },
   "browse": {
     "title": "Explorar",
-    "searchPlaceholder": "Ingrediente, platillo o tipo de cocina",
+    "searchPlaceholder": "Busca tus recetas por platillo o cocina",
     "cookByCuisine": "Cocinar por tipo de cocina",
     "recipeCount_one": "{{count}} receta",
     "recipeCount_other": "{{count}} recetas",
@@ -262,6 +308,8 @@
     }
   },
   "mealPlanner": {
+    "emptyHintTitle": "Planifica tu semana",
+    "emptyHintBody": "Toca un espacio para elegir una receta de tu recetario, o toca Auto-llenar para que la IA llene la semana.",
     "title": "Planificador de comidas",
     "autoFill": "Autocompletar",
     "filling": "Llenando tu semana…",
@@ -290,6 +338,9 @@
     "notSet": "Sin definir"
   },
   "grocery": {
+    "emptyTitle": "Tu lista está vacía",
+    "emptyBody": "Agrega los ingredientes de un día planificado, o abre una receta y toca Agregar a la lista de compras.",
+    "planYourWeek": "Planifica tu semana",
     "title": "Lista de compras",
     "itemsProgress": "{{done}} de {{total}} artículos",
     "cookingAbroad": "¿Cocinas en el extranjero?",
@@ -523,6 +574,8 @@
     "addToPartyPlanner": "Agregar {{count}} a Party Planner"
   },
   "myRecipes": {
+    "addFirst": "Agrega tu primera receta",
+    "watchHow": "Mira cómo agregar una receta",
     "title": "Mis recetas",
     "subline": "Todo lo que creaste, importaste o guardaste de una receta compartida — en un solo lugar.",
     "emptyTitle": "Aún no hay nada aquí",

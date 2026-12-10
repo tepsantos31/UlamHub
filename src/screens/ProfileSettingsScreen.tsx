@@ -13,6 +13,7 @@ import { getOnboarding, setOnboarding } from '../storage/onboarding';
 import { getProfile, getSettings, setSettings } from '../storage/settings';
 import { listRecipes } from '../storage/recipes';
 import { clearAllLocalData } from '../storage/db';
+import { updateTutorialState } from '../storage/tutorial';
 import { MainTabParamList, RootStackParamList } from '../navigation/types';
 import { useAuth, signOut } from '../lib/auth';
 import { supabaseConfigured } from '../lib/supabase';
@@ -328,6 +329,14 @@ export function ProfileSettingsScreen() {
 
       <SectionLabel>{t('profile.support')}</SectionLabel>
       <GroupedList>
+        <ListRow label={t('profile.helpAndTutorials')} onPress={() => navigation.navigate('Tutorials')} />
+        <ListRow
+          label={t('profile.showChecklist')}
+          onPress={async () => {
+            await updateTutorialState({ checklistDismissed: false });
+            Alert.alert(t('profile.showChecklist'), t('profile.showChecklistBody'));
+          }}
+        />
         <ListRow label={t('profile.needHelp')} onPress={() => navigation.navigate('SupportChat')} />
         <ListRow label={t('profile.privacyPolicy')} onPress={() => navigation.navigate('Legal', { doc: 'privacy' })} />
         <ListRow label={t('profile.termsOfService')} isLast onPress={() => navigation.navigate('Legal', { doc: 'terms' })} />

@@ -10,6 +10,7 @@ import { HeaderBar } from '../components/HeaderBar';
 import { ChevronRightIcon } from '../components/Icon';
 import { PillButton } from '../components/PillButton';
 import { CookingLoader } from '../components/CookingLoader';
+import { FindRecipesCard } from '../components/FindRecipesCard';
 import { extractRecipe } from '../api/client';
 import { getSettings, setSettings } from '../storage/settings';
 import { canImportRecipe, recordImportUsage, FREE_IMPORT_WEEKLY_CAP } from '../utils/subscription';
@@ -168,6 +169,12 @@ export function AddRecipeScreen({ route, navigation }: Props) {
             style={styles.urlInput}
           />
           <PillButton label={t('auth.continue')} onPress={() => runUrlImport()} loading={loading} style={{ marginTop: 12 }} />
+        </View>
+      )}
+
+      {!loading && (
+        <View style={{ marginTop: 22 }}>
+          <FindRecipesCard />
         </View>
       )}
 

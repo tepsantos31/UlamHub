@@ -188,6 +188,15 @@ export function GroceryListScreen() {
         <Text style={styles.scanLinkText}>🔍 {t('grocery.scanIngredient')}</Text>
       </Pressable>
 
+      {total === 0 && (
+        <View style={styles.emptyBox}>
+          <Text style={{ fontSize: 28 }}>🧺</Text>
+          <Text style={styles.emptyTitle}>{t('grocery.emptyTitle')}</Text>
+          <Text style={styles.emptyBody}>{t('grocery.emptyBody')}</Text>
+          <PillButton label={t('grocery.planYourWeek')} onPress={() => navigation.navigate('Main', { screen: 'Planner' })} variant="secondary" style={{ marginTop: 12, alignSelf: 'stretch' }} />
+        </View>
+      )}
+
       <View style={{ gap: 16, marginTop: 20 }}>
         {groups.map((g, gi) => (
           <View key={gi}>
@@ -267,6 +276,9 @@ export function GroceryListScreen() {
 }
 
 const styles = StyleSheet.create({
+  emptyBox: { marginTop: 20, padding: 18, borderRadius: radii.lg, backgroundColor: colors.white, alignItems: 'center', gap: 4, borderWidth: 1, borderColor: colors.borderMuted },
+  emptyTitle: { fontFamily: fonts.heading, fontSize: 17, color: colors.ink, marginTop: 4 },
+  emptyBody: { fontSize: 13, color: colors.sageMuted, textAlign: 'center', lineHeight: 19 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontFamily: fonts.heading, fontSize: 30, color: colors.ink, letterSpacing: -0.5 },
   shareBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },

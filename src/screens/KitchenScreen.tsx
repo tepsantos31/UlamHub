@@ -30,6 +30,7 @@ import {
 } from '../lib/kitchen';
 import { listRecipes } from '../storage/recipes';
 import { getSettings } from '../storage/settings';
+import { updateTutorialState } from '../storage/tutorial';
 import { isSubscriptionActive } from '../utils/subscription';
 import { SettingsState } from '../types/models';
 
@@ -51,6 +52,11 @@ export function KitchenScreen({ navigation }: Props) {
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState('');
   const [savingName, setSavingName] = useState(false);
+
+  // Opening My Kitchen is what ticks the last step of Home's getting-started checklist.
+  React.useEffect(() => {
+    updateTutorialState({ kitchenVisited: true }).catch(() => {});
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);

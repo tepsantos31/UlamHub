@@ -106,6 +106,13 @@ export function MealPlannerScreen() {
         </Pressable>
       </View>
 
+      {plan.length > 0 && plan.every((d) => d.dishes.every((x) => !x)) && (
+        <View style={styles.hintBox}>
+          <Text style={styles.hintTitle}>{t('mealPlanner.emptyHintTitle')}</Text>
+          <Text style={styles.hintBody}>{t('mealPlanner.emptyHintBody')}</Text>
+        </View>
+      )}
+
       <View style={{ gap: 12, marginTop: 16 }}>
         {plan.map((day, di) => (
           <View key={day.day} style={[styles.dayCard, shadow.soft]}>
@@ -156,6 +163,9 @@ const styles = StyleSheet.create({
   slotGrid: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   slotCell: { width: '48.5%', borderRadius: 9, padding: 8, backgroundColor: '#F6F4EE', borderWidth: 1, borderColor: colors.divider, justifyContent: 'center', minHeight: 40 },
   slotValue: { fontSize: 12.5, fontFamily: fonts.bodySemiBold, color: '#2C4642' },
+  hintBox: { marginTop: 16, padding: 14, borderRadius: radii.lg, backgroundColor: colors.mint },
+  hintTitle: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: colors.mintText },
+  hintBody: { fontSize: 12.5, color: colors.mintText, marginTop: 3, lineHeight: 18 },
   slotValueEmpty: { color: colors.tertiaryText, fontFamily: fonts.bodyBold },
   dayActions: { flexDirection: 'row', alignItems: 'stretch', marginTop: 10, borderTopWidth: 1, borderTopColor: colors.divider },
   dayActionDivider: { width: 1, backgroundColor: colors.divider },

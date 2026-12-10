@@ -13,6 +13,8 @@ export const KEYS = {
   chat: 'uh_chat',
   supportChat: 'uh_support_chat',
   partyPlan: 'uh_party_plan',
+  // Local-only first-run help state (checklist dismissed, kitchen visited).
+  tutorial: 'uh_tutorial',
   // Tracks whose data is currently cached locally — not synced itself, just
   // compared against the signed-in user at sync time (see runInitialSync)
   // to tell "same account signing back in" apart from "a different account

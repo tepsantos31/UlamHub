@@ -53,6 +53,9 @@
     "deleteAccount": "Delete account",
     "support": "Support",
     "needHelp": "Need Help?",
+    "helpAndTutorials": "Help & tutorials",
+    "showChecklist": "Show the getting-started checklist",
+    "showChecklistBody": "It's back on your Home screen.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "logOut": "Log out",
@@ -87,6 +90,7 @@
     "skip": "Skip",
     "next": "Next",
     "getStarted": "Get started",
+    "seeHowItWorks": "See how it works",
     "slides": [
       {
         "title": "Bring every recipe home",
@@ -147,10 +151,52 @@
     "cookingAbroadSub": "Turns on ingredient substitutions & store locator",
     "seeRecommendations": "See my recommendations"
   },
+  "getStarted": {
+    "title": "Get started with UlamHub",
+    "progress": "{{done}} of {{total}} done",
+    "hide": "Hide",
+    "addRecipe": "Add your first recipe",
+    "addRecipeDesc": "Paste a link from TikTok, YouTube or Instagram, or scan a photo.",
+    "planMeal": "Plan a meal",
+    "planMealDesc": "Pick a dish for a day, or let Auto-fill plan your week.",
+    "groceryList": "Build your grocery list",
+    "groceryListDesc": "Add what a recipe or a planned day needs, in one tap.",
+    "kitchen": "Peek into My Kitchen",
+    "kitchenDesc": "Cook together: join a friend's kitchen or invite family.",
+    "watchHowItWorks": "Watch how UlamHub works"
+  },
+  "findRecipes": {
+    "title": "Find a recipe to add",
+    "body": "Search where recipes already live, then bring one back to UlamHub.",
+    "placeholder": "What do you want to cook?",
+    "searchOn": "Search {{source}} for recipes",
+    "hint": "Found one? Tap Share and choose UlamHub, or copy the link and paste it under Import from link.",
+    "couldNotOpenTitle": "Couldn't open the link",
+    "couldNotOpenBody": "Try again, or open the app or website yourself."
+  },
+  "tutorials": {
+    "title": "Help & tutorials",
+    "subline": "Short guides with videos and screenshots. They open in a browser window.",
+    "watchAll": "Watch the full walkthrough",
+    "groupStart": "Getting started",
+    "addRecipe": "Add your first recipe",
+    "findYourWay": "Find your way around",
+    "groupCook": "Cook and plan",
+    "cook": "Cook step by step",
+    "planner": "Plan your week",
+    "grocery": "One grocery list",
+    "groupAI": "Cook with what you have",
+    "whatCanIMake": "What Can I Make?",
+    "leftoverAlchemist": "Leftover Alchemist",
+    "groupTogether": "Cook together",
+    "myKitchen": "My Kitchen",
+    "groupFind": "Find recipes",
+    "groupStuck": "Still stuck?"
+  },
   "home": {
     "greeting": "Hi, {{name}}",
     "hero": "What are we cooking today?",
-    "searchPlaceholder": "Search recipes, ingredients…",
+    "searchPlaceholder": "Search your cookbook…",
     "addRecipe": "Add Recipe",
     "planWeek": "Plan Week",
     "grocery": "Grocery",
@@ -176,7 +222,7 @@
   },
   "browse": {
     "title": "Explore",
-    "searchPlaceholder": "Ingredient, dish, or cuisine name",
+    "searchPlaceholder": "Search your recipes by dish or cuisine",
     "cookByCuisine": "Cook by cuisine",
     "recipeCount_one": "{{count}} recipe",
     "recipeCount_other": "{{count}} recipes",
@@ -262,6 +308,8 @@
     }
   },
   "mealPlanner": {
+    "emptyHintTitle": "Plan your week",
+    "emptyHintBody": "Tap a slot to pick a recipe from your cookbook, or tap Auto-fill to let AI fill the week.",
     "title": "Meal Planner",
     "autoFill": "Auto-fill",
     "filling": "Filling your week…",
@@ -290,6 +338,9 @@
     "notSet": "Not set"
   },
   "grocery": {
+    "emptyTitle": "Your list is empty",
+    "emptyBody": "Add the ingredients a planned day needs, or open a recipe and tap Add to grocery list.",
+    "planYourWeek": "Plan your week",
     "title": "Grocery List",
     "itemsProgress": "{{done}} of {{total}} items",
     "cookingAbroad": "Cooking abroad?",
@@ -523,6 +574,8 @@
     "addToPartyPlanner": "Add {{count}} to Party Planner"
   },
   "myRecipes": {
+    "addFirst": "Add your first recipe",
+    "watchHow": "Watch how to add a recipe",
     "title": "My Recipes",
     "subline": "Everything you've created, imported, or saved from a share — all in one place.",
     "emptyTitle": "Nothing here yet",

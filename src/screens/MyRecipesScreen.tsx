@@ -8,6 +8,8 @@ import { colors, fonts } from '../theme/theme';
 import { Screen } from '../components/Screen';
 import { HeaderBar } from '../components/HeaderBar';
 import { RecipeCard } from '../components/RecipeCard';
+import { PillButton } from '../components/PillButton';
+import { openTutorial } from '../lib/helpLinks';
 import { Recipe, SettingsState } from '../types/models';
 import { listRecipes } from '../storage/recipes';
 import { getSettings } from '../storage/settings';
@@ -43,6 +45,10 @@ export function MyRecipesScreen({ navigation }: Props) {
           <Text style={{ fontSize: 30 }}>📖</Text>
           <Text style={styles.emptyTitle}>{t('myRecipes.emptyTitle')}</Text>
           <Text style={styles.emptyBody}>{t('myRecipes.emptyBody')}</Text>
+          <PillButton label={t('myRecipes.addFirst')} onPress={() => navigation.navigate('AddRecipe')} style={{ marginTop: 14, alignSelf: 'stretch' }} />
+          <Text style={styles.emptyLink} onPress={() => openTutorial('add-recipe')}>
+            ▶ {t('myRecipes.watchHow')}
+          </Text>
         </View>
       ) : (
         <>
@@ -94,4 +100,5 @@ const styles = StyleSheet.create({
   emptyBox: { alignItems: 'center', marginTop: 60, paddingHorizontal: 30, gap: 8 },
   emptyTitle: { fontFamily: fonts.heading, fontSize: 18, color: colors.ink, marginTop: 4 },
   emptyBody: { fontSize: 13.5, color: colors.sageMuted, textAlign: 'center', lineHeight: 20 },
+  emptyLink: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: colors.tealLink, marginTop: 14 },
 });

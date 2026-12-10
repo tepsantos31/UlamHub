@@ -7,6 +7,7 @@ import { RootStackParamList } from '../../navigation/types';
 import { colors, fonts, radii } from '../../theme/theme';
 import { PlaceholderImage } from '../../components/PlaceholderImage';
 import { PillButton } from '../../components/PillButton';
+import { openTutorial } from '../../lib/helpLinks';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'OnboardingCarousel'>;
 
@@ -50,6 +51,11 @@ export function CarouselScreen({ navigation }: Props) {
         </View>
         <Text style={styles.title}>{slides[slide].title}</Text>
         <Text style={styles.body}>{slides[slide].body}</Text>
+        {slide === 0 && (
+          <Pressable onPress={() => openTutorial('add-recipe')} hitSlop={10}>
+            <Text style={styles.demoLink}>▶ {t('onboardingCarousel.seeHowItWorks')}</Text>
+          </Pressable>
+        )}
         <View style={{ flex: 1 }} />
         <PillButton label={isLast ? t('onboardingCarousel.getStarted') : t('onboardingCarousel.next')} onPress={next} style={{ width: '100%' }} />
       </View>
@@ -72,6 +78,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.4,
     textAlign: 'center',
   },
+  demoLink: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.tealLink, marginTop: 14 },
   body: {
     fontSize: 15,
     lineHeight: 22.5,

@@ -29,6 +29,7 @@ export type RootStackParamList = {
   MemberKitchen: { memberId: string; kitchenName: string };
   SharedRecipe: { rowId: string };
   SupportChat: undefined;
+  Tutorials: undefined;
   Legal: { doc: 'privacy' | 'terms' };
 };
 
