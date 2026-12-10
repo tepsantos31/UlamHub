@@ -10,7 +10,7 @@
 // be a reasonable fast-follow if that ever becomes a real problem.
 import { Platform } from 'react-native';
 import { KEYS, setJSON, getJSON, clearAllLocalData } from '../storage/db';
-import { listRecipes } from '../storage/recipes';
+import { listRecipes, backfillRecipePhotos } from '../storage/recipes';
 import { getPlan } from '../storage/plan';
 import { getGrocery } from '../storage/grocery';
 import { getSettings, getProfile, DEFAULT_PROFILE } from '../storage/settings';
@@ -77,6 +77,10 @@ export async function runInitialSync(): Promise<void> {
   await runStep('settings', () => syncSingleton(KEYS.settings, getSettings, pullSettings, pushSettings));
   await runStep('onboarding', () => syncSingleton(KEYS.onboarding, getOnboarding, pullOnboarding, pushOnboarding));
   await runStep('profile', syncProfile);
+  // Background, after everything else: uploads can be slow and must never hold
+  // up the sync that sets up settings/premium. Gives every recipe whose photo
+  // never reached the cloud a link, so kitchen crew can see and copy it.
+  backfillRecipePhotos().catch(() => {});
 }
 
 // Multi-row, so "empty" means zero rows came back. Remote wins for anything
@@ -100,8 +104,16 @@ async function syncRecipes(): Promise<void> {
     // re-push the cleaned version so the cloud row self-heals too —
     // pushRecipe already strips a local file:/data: URI on its own, so
     // calling it with the original (unstripped) recipe is enough.
+    const localById = new Map(local.map((r) => [r.id, r]));
     const remoteRecipes = pulled.map((r) => {
-      if (!/^(file:|data:)/.test(r.photoUri ?? '')) return r;
+      if (!/^(file:|data:)/.test(r.photoUri ?? '')) {
+        // Remote wins, but a cloud row with no photo (its upload never
+        // finished) must not wipe the photo this device still has — that
+        // local copy is the only one, and backfillRecipePhotos uploads it.
+        const localPhoto = localById.get(r.id)?.photoUri;
+        if (!r.photoUri && localPhoto && /^(file:|data:)/.test(localPhoto)) return { ...r, photoUri: localPhoto };
+        return r;
+      }
       pushRecipe(r).catch(() => {});
       return { ...r, photoUri: undefined };
     });

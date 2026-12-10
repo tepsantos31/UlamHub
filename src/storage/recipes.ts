@@ -49,6 +49,29 @@ export async function saveRecipe(recipe: Recipe): Promise<void> {
     .catch(() => {});
 }
 
+/** Retries the photo upload for every recipe whose photo is still only on this
+ * device (a file:/data: URI). saveRecipe uploads once, at save time — so a
+ * recipe saved before photo uploads existed, or one whose upload was cut off
+ * (app backgrounded, network drop), never got a cloud URL, and crew members
+ * browsing or copying it saw no photo. Runs one recipe at a time (each
+ * re-save is a read-modify-write of the whole list) and skips any photo that
+ * can no longer be read rather than failing the pass. */
+export async function backfillRecipePhotos(): Promise<void> {
+  const all = await listRecipes();
+  for (const r of all) {
+    if (!/^(file:|data:)/.test(r.photoUri ?? '')) continue;
+    try {
+      const url = await uploadRecipePhoto(r);
+      if (!url) continue;
+      // Re-read: the user may have edited or re-photographed it mid-upload.
+      const latest = await getRecipe(r.id);
+      if (latest && latest.photoUri === r.photoUri) await saveRecipe({ ...latest, photoUri: url });
+    } catch {
+      // Photo file gone or upload failed — leave it, the next sync tries again.
+    }
+  }
+}
+
 export async function deleteRecipe(id: string): Promise<void> {
   const all = await listRecipes();
   await setJSON(KEYS.recipes, all.filter((r) => r.id !== id));
