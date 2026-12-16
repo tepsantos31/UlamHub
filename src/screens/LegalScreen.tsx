@@ -10,8 +10,9 @@ import { HeaderBar } from '../components/HeaderBar';
 type Props = NativeStackScreenProps<RootStackParamList, 'Legal'>;
 
 const COMPANY = 'UlamHub';
+const OPERATOR = 'Yatsar Labs LLC, a Maryland limited liability company';
 const CONTACT_EMAIL = 'support@ulamhub.com';
-const LAST_UPDATED = 'October 2026';
+const LAST_UPDATED = 'December 2026';
 
 interface Section {
   heading: string;
@@ -21,7 +22,7 @@ interface Section {
 const PRIVACY: Section[] = [
   {
     heading: 'What this covers',
-    body: `This policy explains what ${COMPANY} collects when you use the app, why, and how you can delete it. It applies to the mobile app and the account you create in it.`,
+    body: `This policy explains what ${COMPANY}, operated by ${OPERATOR}, collects when you use the app, why, and how you can delete it. It applies to the mobile app and the account you create in it.`,
   },
   {
     heading: 'Account information',
@@ -64,7 +65,7 @@ const PRIVACY: Section[] = [
 const TERMS: Section[] = [
   {
     heading: 'Agreement',
-    body: `These terms govern your use of ${COMPANY}. By creating an account or using the app, you agree to them.`,
+    body: `These terms govern your use of ${COMPANY}, which is operated by ${OPERATOR}. By creating an account or using the app, you agree to them.`,
   },
   {
     heading: 'Your account',
