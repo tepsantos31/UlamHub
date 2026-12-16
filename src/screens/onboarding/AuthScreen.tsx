@@ -113,7 +113,7 @@ export function AuthScreen({ navigation }: Props) {
   const submitApple = async () => {
     setLoading('apple');
     try {
-      await signInWithApple(mode === 'signup');
+      await signInWithApple();
       await afterSignedIn();
     } catch (e: any) {
       Alert.alert(t('auth.appleFailedTitle'), e?.message ?? t('common.error'));

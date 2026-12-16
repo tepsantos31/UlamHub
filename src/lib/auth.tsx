@@ -266,12 +266,13 @@ async function signInWithAppleIdentityToken(identityToken: string, rawNonce: str
   return data.session;
 }
 
-// Apple's dialog doesn't distinguish "sign in" from "sign up" the way the
-// email/password form does — it happily authenticates either way. Mirrors
-// signInWithGoogle's allowAccountCreation guard in both directions: "Continue
-// with Apple" on the sign-in tab can't silently create a brand-new account,
-// and "Sign up with Apple" can't silently sign into one that already exists.
-export async function signInWithApple(allowAccountCreation: boolean): Promise<void> {
+// Apple's dialog doesn't distinguish "sign in" from "sign up" — it
+// authenticates either way, and so do we: a first-time Apple ID creates the
+// account and an existing one signs in, from either tab. (We used to reject
+// a new Apple ID on the sign-in tab, mirroring Google's guard, but App Review
+// hit that error with a fresh Apple ID and rejected the build under 2.1(a) as
+// "Sign in with Apple was not functional".)
+export async function signInWithApple(): Promise<void> {
   const rawNonce = Crypto.randomUUID();
   const hashedNonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, rawNonce);
 
@@ -307,17 +308,7 @@ export async function signInWithApple(allowAccountCreation: boolean): Promise<vo
     }
   }
 
-  const session = await signInWithAppleIdentityToken(credential.identityToken, rawNonce);
-
-  const isNewAccount = looksLikeNewAccount(session?.user);
-  if (!allowAccountCreation && isNewAccount) {
-    await supabase.auth.signOut({ scope: 'local' });
-    throw new Error('We couldn\'t find a UlamHub account for this Apple ID — tap "Create account" to sign up first.');
-  }
-  if (allowAccountCreation && !isNewAccount) {
-    await supabase.auth.signOut({ scope: 'local' });
-    throw new Error('An UlamHub account already exists for this Apple ID — tap "Sign in" instead.');
-  }
+  await signInWithAppleIdentityToken(credential.identityToken, rawNonce);
 }
 
 // `local` scope ends only this device's session. The default ('global')
